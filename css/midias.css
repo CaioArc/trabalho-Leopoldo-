@@ -1,0 +1,21 @@
+.zoom-lab { margin-bottom: 14px; }
+.zoom-box { margin: 0; }
+.zoom-view {
+  height: 260px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0a1422;
+}
+.zoom-view img { max-width: none; width: 100%; height: auto; }
+.zoom-view.raster img { image-rendering: pixelated; }
+.zoom-box figcaption { margin-top: 8px; color: var(--muted); font-size: 0.88rem; }
+.media-card audio { width: 100%; margin-top: 12px; }
+.media-card .btn { margin-top: 12px; }
+.media-card a.btn { text-decoration: none; }
+.reel { width: 120px; height: 120px; margin-top: 10px; color: var(--cyan); }
+.reel-spin { transform-origin: 50% 50%; animation: reel-turn 3s linear infinite; }
+.reel-dot { animation: reel-blink 1.2s ease-in-out infinite; }
+@keyframes reel-turn { to { transform: rotate(360deg); } }
+@keyframes reel-blink { 50% { opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .reel-spin, .reel-dot { animation: none; } }

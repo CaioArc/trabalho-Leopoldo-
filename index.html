@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Video Digital — Sistemas Multimedia</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/midias.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteudo</a>
@@ -34,6 +35,7 @@
         <a href="#codecs" class="nav-link" data-section="codecs"><span class="nav-index">06</span> Codecs</a>
         <a href="#midias" class="nav-link" data-section="midias"><span class="nav-index">07</span> Midias digitais</a>
         <a href="#demonstracao" class="nav-link" data-section="demonstracao"><span class="nav-index">08</span> Demonstracao</a>
+        <a href="#laboratorio" class="nav-link" data-section="laboratorio"><span class="nav-index">+</span> Laboratorio de midias</a>
         <a href="#conclusao" class="nav-link" data-section="conclusao"><span class="nav-index">09</span> Conclusao</a>
         <a href="#avaliacao" class="nav-link" data-section="avaliacao"><span class="nav-index">10</span> Avaliacao</a>
       </nav>
@@ -431,6 +433,70 @@
           <p>Player com controles reais sincronizados ao elemento HTML5 video. Timeline, volume e tela cheia operam sobre o arquivo de fato.</p>
         </header>
 
+      <section class="module" id="laboratorio">
+  <header class="module-head">
+    <span class="module-tag">Midias do prototipo</span>
+    <h2>Laboratorio de midias</h2>
+    <p>As seis midias do prototipo, produzidas pela equipe: imagem matricial, imagem vetorial, audio, musica MIDI, video e animacao.</p>
+  </header>
+
+  <article class="panel demo-panel">
+    <div class="panel-head">
+      <h3>A e B — Imagem matricial x imagem vetorial</h3>
+      <p>Aumente o zoom: a imagem matricial revela os pixels; a vetorial continua nitida em qualquer escala.</p>
+    </div>
+    <div class="grid-2 zoom-lab">
+      <figure class="zoom-box">
+        <div class="zoom-view raster"><img src="assets/img/cena-matricial.png" alt="Cena em imagem matricial" width="320" height="180"></div>
+        <figcaption>Matricial (PNG, 320 x 180 pixels)</figcaption>
+      </figure>
+      <figure class="zoom-box">
+        <div class="zoom-view"><img src="assets/img/camera-vetorial.svg" alt="Camera de video em imagem vetorial" width="400" height="225"></div>
+        <figcaption>Vetorial (SVG, resolucao independente)</figcaption>
+      </figure>
+    </div>
+    <div class="inline-controls">
+      <label for="zoomSlider">Zoom</label>
+      <input type="range" id="zoomSlider" min="1" max="8" step="0.5" value="1">
+      <span class="readout" id="zoomValue">1x</span>
+    </div>
+  </article>
+
+  <div class="grid-2" style="margin-top:16px">
+    <article class="card media-card">
+      <h3>C — Audio digitalizado</h3>
+      <p>Narracao gravada e convertida em amostras (WAV, 44,1 kHz, 16 bits).</p>
+      <audio controls preload="metadata" src="assets/audio/narracao.wav">Seu navegador nao reproduz audio.</audio>
+    </article>
+    <article class="card media-card">
+      <h3>D — Musica (MIDI)</h3>
+      <p>O MIDI guarda notas e tempos, nao som gravado. O navegador le o arquivo e sintetiza as notas.</p>
+      <button type="button" class="btn primary" id="btnMidi">Tocar MIDI</button>
+      <span class="readout" id="midiStatus" style="margin-left:10px">Parado</span>
+      <p style="margin-top:10px"><a href="assets/midi/tema.mid" download>Baixar tema.mid</a></p>
+    </article>
+    <article class="card media-card">
+      <h3>E — Video</h3>
+      <p>Video gravado pela equipe, reproduzido no player HTML5 do modulo de demonstracao.</p>
+      <a class="btn" href="#demonstracao">Ir para o player</a>
+    </article>
+    <article class="card media-card">
+      <h3>F — Animacao</h3>
+      <p>Animacao vetorial em CSS: o rolo de filme gira e o indicador de gravacao pisca. Veja tambem as animacoes em canvas dos modulos 01 e 03.</p>
+      <svg class="reel" viewBox="0 0 120 120" aria-hidden="true">
+        <g class="reel-spin">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="4"/>
+          <circle cx="60" cy="60" r="8" fill="currentColor"/>
+          <circle cx="60" cy="24" r="10" fill="currentColor"/><circle cx="91" cy="42" r="10" fill="currentColor"/>
+          <circle cx="91" cy="78" r="10" fill="currentColor"/><circle cx="60" cy="96" r="10" fill="currentColor"/>
+          <circle cx="29" cy="78" r="10" fill="currentColor"/><circle cx="29" cy="42" r="10" fill="currentColor"/>
+        </g>
+        <circle class="reel-dot" cx="106" cy="14" r="6" fill="#ff4d6d"/>
+      </svg>
+    </article>
+  </div>
+</section>  
+
         <div class="player" id="player" role="region" aria-label="Reprodutor de video">
           <div class="player-stage" id="playerStage">
             <video id="media" playsinline preload="metadata" poster="">
@@ -533,5 +599,6 @@
 
   <button type="button" class="to-top" id="toTop" aria-label="Voltar ao inicio">Topo</button>
   <script src="js/app.js"></script>
+  <script src="js/midias.js"></script>
 </body>
 </html>
