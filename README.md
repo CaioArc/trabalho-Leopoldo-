@@ -4,14 +4,13 @@ Site interativo sobre video digital para a disciplina de Sistemas Multimedia.
 
 ## Como abrir
 
-1. Abra o arquivo `index.html` no navegador.
-2. Se o video da demonstracao nao reproduzir, use um servidor local:
+Use um servidor local para abrir o site. Abrir `index.html` diretamente pode impedir o navegador de carregar ou reproduzir as midias.
 
 ```bash
-python3 -m http.server 8080
+python -m http.server 8080
 ```
 
-Depois acesse `http://localhost:8080`.
+Execute o comando na pasta do projeto (onde esta `index.html`) e acesse `http://localhost:8080`.
 
 ## O que tem no site
 
@@ -24,3 +23,11 @@ Depois acesse `http://localhost:8080`.
 - Comparacao visual de resolucao
 - Comparacao de tamanho com e sem compressao
 - Player com play, pause, timeline, volume e tela cheia
+
+## Laboratorio de midias
+
+- **A/B** - imagem matricial x vetorial, com zoom comparado
+- **C - Audio digitalizado** - forma de onda clicavel, play, volume, ficha tecnica (WAV 44,1 kHz / 16 bits / mono) e download
+- **D - Musica (MIDI)** - faixa original "Tema Veloz" em estilo chiptune (melodia, baixo, arpejo e bateria), com piano roll, andamento, instrumento, volume, loop e download em MID e WAV
+- **E - Video** - player embutido com resolucao/duracao detectadas e download do MP4
+- **F - Animacao** - mascote-camera em sprite sheet de 8 quadros, visualizacao em canvas ou GIF, controle de FPS/velocidade, passo a passo e exportacao em WebM, PNG, GIF e sprite sheet
