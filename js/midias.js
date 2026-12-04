@@ -314,6 +314,7 @@
     }
 
     function stop() {
+      if (window.midiOndas) window.midiOndas.detach();
       if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
       clearTimeout(stopTimer);
       if (raf) cancelAnimationFrame(raf);
@@ -340,6 +341,7 @@
       const master = audioCtx.createGain();
       master.gain.value = gainScale;
       master.connect(audioCtx.destination);
+      if (window.midiOndas) window.midiOndas.attach(audioCtx, master);
       const sec = (t) => (t * midi.tempo) / 1e6 / midi.div * factor;
       let total = 0;
       midi.notes.forEach((nt) => {
@@ -375,7 +377,7 @@
     // Offline render -> WAV download
     async function exportWav() {
       const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-      if (!OfflineCtx) { if (status) status.textContent = "Exportacao WAV nao suportada."; return; }
+      if (!OfflineCtx) { if (status) status.textContent = "Exportação WAV não suportada."; return; }
       if (wavBtn) wavBtn.disabled = true;
       if (status) status.textContent = "Renderizando WAV...";
       const factor = speedFactor();
@@ -539,7 +541,7 @@
     }
 
     sprite.onload = () => { sheetReady = true; render(); };
-    sprite.onerror = () => { setStatus("Nao foi possivel carregar o sprite."); };
+    sprite.onerror = () => { setStatus("Não foi possível carregar o sprite."); };
     sprite.src = "assets/img/sprite-mascote.png";
 
     if (toggle) {
@@ -584,7 +586,7 @@
       pngBtn.addEventListener("click", () => {
         render();
         canvas.toBlob((blob) => {
-          if (!blob) { setStatus("Nao foi possivel exportar o quadro."); return; }
+          if (!blob) { setStatus("Não foi possível exportar o quadro."); return; }
           downloadBlob(blob, "mascote-quadro-" + (frame + 1) + ".png");
           setStatus("Quadro PNG exportado.");
         }, "image/png");
@@ -594,7 +596,7 @@
     if (dlBtn) {
       dlBtn.addEventListener("click", () => {
         if (!canvas.captureStream || !window.MediaRecorder) {
-          setStatus("Exportacao WebM nao suportada neste navegador.");
+          setStatus("Exportação WebM não suportada neste navegador.");
           return;
         }
         const stream = canvas.captureStream(30);
@@ -602,17 +604,17 @@
         const mime = types.find((m) => window.MediaRecorder.isTypeSupported(m));
         let rec;
         try { rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); }
-        catch (e) { setStatus("Nao foi possivel iniciar a gravacao."); return; }
+        catch (e) { setStatus("Não foi possível iniciar a gravação."); return; }
         const chunks = [];
         rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
         rec.onstop = () => {
           downloadBlob(new Blob(chunks, { type: "video/webm" }), "mascote.webm");
-          setStatus("Animacao WebM exportada.");
+          setStatus("Animação WebM exportada.");
         };
         running = true;
         if (toggle) toggle.textContent = "Pausar";
         rec.start();
-        setStatus("Gravando animacao (4 s)...");
+        setStatus("Gravando animação (4 s)...");
         setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, 4000);
       });
     }

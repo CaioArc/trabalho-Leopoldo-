@@ -66,7 +66,7 @@
     btn.addEventListener("click", () => {
       const on = document.body.classList.toggle("present-mode");
       btn.setAttribute("aria-pressed", String(on));
-      btn.textContent = on ? "Sair do modo apresentacao" : "Modo apresentacao";
+      btn.textContent = on ? "Sair do modo apresentação" : "Modo apresentação";
     });
   }
 
@@ -225,7 +225,7 @@
     if (btn) {
       btn.addEventListener("click", () => {
         running = !running;
-        btn.textContent = running ? "Pausar sequencia" : "Reproduzir sequencia";
+        btn.textContent = running ? "Pausar sequência" : "Reproduzir sequência";
       });
     }
   }
@@ -238,27 +238,27 @@
     const data = [
       {
         title: "Captura da imagem",
-        text: "A lente projeta a cena no sensor. Fotodiodos acumulam carga proporcional a luz em cada fotosite. Obturador e ganho definem exposicao antes de qualquer arquivo existir.",
+        text: "A lente projeta a cena no sensor. Fotodiodos acumulam carga proporcional à luz em cada fotosite. Obturador e ganho definem exposição antes de qualquer arquivo existir.",
         hue: "210deg"
       },
       {
-        title: "Digitalizacao",
-        text: "O conversor analogico-digital transforma tensao em numeros. O processador da camera aplica matriz de Bayer, balanceamento de branco e gera um quadro em YCbCr ou RAW.",
+        title: "Digitalização",
+        text: "O conversor analogico-digital transforma tensão em números. O processador da câmera aplica matriz de Bayer, balanceamento de branco e gera um quadro em YCbCr ou RAW.",
         hue: "190deg"
       },
       {
-        title: "Processamento e compressao",
-        text: "Blocos de pixels sao analisados. Redundancia espacial e temporal e removida. O codec decide o que preservar com base no bitrate disponivel.",
+        title: "Processamento e compressão",
+        text: "Blocos de pixels são analisados. Redundância espacial e temporal é removida. O codec decide o que preservar com base no bitrate disponível.",
         hue: "270deg"
       },
       {
         title: "Armazenamento em arquivo",
-        text: "Video, audio e metadados entram em um contêiner (MP4, MOV, MKV). Timestamps alinham os fluxos. O arquivo pode ir para cartao, SSD ou nuvem.",
+        text: "Vídeo, áudio e metadados entram em um contêiner (MP4, MOV, MKV). Timestamps alinham os fluxos. O arquivo pode ir para cartão, SSD ou nuvem.",
         hue: "300deg"
       },
       {
-        title: "Reproducao no dispositivo",
-        text: "O player le o contêiner, decodifica o codec, envia quadros a GPU e amostras ao DAC de audio. A tela reconstrói o movimento na taxa original.",
+        title: "Reprodução no dispositivo",
+        text: "O player lê o contêiner, decodifica o codec, envia quadros à GPU e amostras ao DAC de áudio. A tela reconstrói o movimento na taxa original.",
         hue: "200deg"
       }
     ];
@@ -305,8 +305,8 @@
     function hintText(n) {
       if (n <= 18) return "Poucos quadros: o movimento parece saltado, como stop-motion.";
       if (n <= 26) return "24 FPS: cadencia de cinema. O olho aceita o movimento com blur natural.";
-      if (n <= 36) return "30 FPS: padrao de video e TV. Mais amostras, transicao um pouco mais lisa.";
-      return "60 FPS: deslocamento minimo entre quadros. Ideal para acao rapida e jogos.";
+      if (n <= 36) return "30 FPS: padrão de vídeo e TV. Mais amostras, transição um pouco mais lisa.";
+      return "60 FPS: deslocamento mínimo entre quadros. Ideal para ação rápida e jogos.";
     }
 
     function apply(n) {
@@ -464,10 +464,10 @@
       if (rateLabel) rateLabel.textContent = mbps.toFixed(1) + " Mbps";
       if (bar) bar.style.width = Math.max(2, Math.min(100, (compMB / rawMB) * 400)) + "%";
       if (hint) {
-        let q = "Qualidade tipica de streaming HD.";
+        let q = "Qualidade típica de streaming HD.";
         if (mbps < 3) q = "Bitrate baixo: artefatos de bloco e perda de textura.";
         else if (mbps > 12) q = "Bitrate alto: detalhe preservado, arquivo maior.";
-        hint.textContent = "Reducao de cerca de " + ratio.toFixed(1) + "%. " + q;
+        hint.textContent = "Redução de cerca de " + ratio.toFixed(1) + "%. " + q;
       }
     }
 
@@ -591,6 +591,7 @@
       result.className = "quiz-result " + (percent >= 70 ? "is-success" : "is-review");
       result.innerHTML = '<div class="score-card"><div class="score-ring" style="--pct:' + percent + '"><b>' + percent + '%</b></div>' +
         '<div class="score-text"><strong>Resultado: ' + correct + " de 5 acertos — " + percent + '%</strong><span>' + msg + "</span></div></div>";
+      if (window.quizSom) window.quizSom(correct, 5);
       const submit = form.querySelector('button[type="submit"]');
       if (submit) submit.disabled = true;
       result.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -693,7 +694,7 @@
     volume.addEventListener("input", () => {
       video.volume = Number(volume.value);
       video.muted = video.volume === 0;
-      btnMute.setAttribute("aria-label", video.muted ? "Ativar audio" : "Silenciar");
+      btnMute.setAttribute("aria-label", video.muted ? "Ativar áudio" : "Silenciar");
     });
     btnMute.addEventListener("click", () => {
       video.muted = !video.muted;
@@ -701,7 +702,7 @@
         video.volume = 0.85;
         volume.value = "0.85";
       }
-      btnMute.setAttribute("aria-label", video.muted ? "Ativar audio" : "Silenciar");
+      btnMute.setAttribute("aria-label", video.muted ? "Ativar áudio" : "Silenciar");
     });
 
     function isFs() {

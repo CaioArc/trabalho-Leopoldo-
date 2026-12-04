@@ -4,13 +4,14 @@ Site interativo sobre video digital para a disciplina de Sistemas Multimedia.
 
 ## Como abrir
 
-Use um servidor local para abrir o site. Abrir `index.html` diretamente pode impedir o navegador de carregar ou reproduzir as midias.
+1. Abra o arquivo `index.html` no navegador.
+2. Se o video da demonstracao nao reproduzir, use um servidor local:
 
 ```bash
-python -m http.server 8080
+python3 -m http.server 8080
 ```
 
-Execute o comando na pasta do projeto (onde esta `index.html`) e acesse `http://localhost:8080`.
+Depois acesse `http://localhost:8080`.
 
 ## O que tem no site
 

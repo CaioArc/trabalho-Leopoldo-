@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Video Digital — Sistemas Multimedia</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/midias.css">
+  <title>Vídeo Digital — Sistemas Multimídia</title>
+  <meta name="theme-color" content="#080d18">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/midias.css?v=5">
+  <link rel="stylesheet" href="css/ead.css?v=5">
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteudo</a>
+  <div class="top-progress" aria-hidden="true"><i id="topProgress"></i></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <div class="app" id="app">
-    <aside class="sidebar" id="sidebar" aria-label="Navegacao principal">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 48 48" width="36" height="36">
@@ -21,29 +24,35 @@
           </svg>
         </div>
         <div>
-          <strong>VIDEO DIGITAL</strong>
-          <span>Sistemas Multimedia</span>
+          <strong>VÍDEO DIGITAL</strong>
+          <span>Sistemas Multimídia</span>
         </div>
       </div>
 
+      <div class="course-progress" aria-label="Progresso no curso">
+        <div><span>Seu progresso</span><strong id="courseProgress">0%</strong></div>
+        <div class="cp-bar"><i id="courseProgressBar"></i></div>
+      </div>
+
       <nav class="nav" id="nav">
-        <a href="#introducao" class="nav-link is-active" data-section="introducao"><span class="nav-index">01</span> Introducao</a>
+        <a href="#introducao" class="nav-link is-active" data-section="introducao"><span class="nav-index">01</span> Introdução</a>
         <a href="#funcionamento" class="nav-link" data-section="funcionamento"><span class="nav-index">02</span> Funcionamento</a>
         <a href="#fps" class="nav-link" data-section="fps"><span class="nav-index">03</span> Taxa de quadros</a>
-        <a href="#resolucao" class="nav-link" data-section="resolucao"><span class="nav-index">04</span> Resolucao</a>
-        <a href="#compressao" class="nav-link" data-section="compressao"><span class="nav-index">05</span> Compressao</a>
+        <a href="#resolucao" class="nav-link" data-section="resolucao"><span class="nav-index">04</span> Resolução</a>
+        <a href="#compressao" class="nav-link" data-section="compressao"><span class="nav-index">05</span> Compressão</a>
         <a href="#codecs" class="nav-link" data-section="codecs"><span class="nav-index">06</span> Codecs</a>
-        <a href="#midias" class="nav-link" data-section="midias"><span class="nav-index">07</span> Midias digitais</a>
-        <a href="#demonstracao" class="nav-link" data-section="demonstracao"><span class="nav-index">08</span> Demonstracao</a>
-        <a href="#laboratorio" class="nav-link" data-section="laboratorio"><span class="nav-index">+</span> Laboratorio de midias</a>
-        <a href="#conclusao" class="nav-link" data-section="conclusao"><span class="nav-index">09</span> Conclusao</a>
-        <a href="#avaliacao" class="nav-link" data-section="avaliacao"><span class="nav-index">10</span> Avaliacao</a>
+        <a href="#midias" class="nav-link" data-section="midias"><span class="nav-index">07</span> Mídias digitais</a>
+        <a href="#demonstracao" class="nav-link" data-section="demonstracao"><span class="nav-index">08</span> Demonstração</a>
+        <a href="#laboratorio" class="nav-link" data-section="laboratorio"><span class="nav-index">★</span> Laboratório de mídias</a>
+        <div class="nav-sub"><a href="#lab-imagem" class="nav-sublink" data-tab="imagem">A e B · Matricial × SVG</a><a href="#lab-audio" class="nav-sublink" data-tab="audio">Áudio digitalizado</a><a href="#lab-midi" class="nav-sublink" data-tab="midi">Música (MIDI)</a><a href="#lab-video" class="nav-sublink" data-tab="video">Vídeo</a><a href="#lab-animacao" class="nav-sublink" data-tab="animacao">Animação</a></div>
+        <a href="#conclusao" class="nav-link" data-section="conclusao"><span class="nav-index">09</span> Conclusão</a>
+        <a href="#avaliacao" class="nav-link" data-section="avaliacao"><span class="nav-index">10</span> Avaliação</a>
       </nav>
 
       <div class="sidebar-actions">
-        <button type="button" class="ghost-btn" id="btnApresentacao" aria-pressed="false">Modo apresentacao</button>
-        <div class="presentation-timer" aria-label="Cronometro da apresentacao">
-          <span>Tempo da apresentacao</span>
+        <button type="button" class="ghost-btn" id="btnApresentacao" aria-pressed="false">Modo apresentação</button>
+        <div class="presentation-timer" aria-label="Cronômetro da apresentação">
+          <span>Tempo da apresentação</span>
           <strong id="presentationTime">15:00</strong>
           <button type="button" class="chip" id="btnPresentationTimer">Iniciar</button>
         </div>
@@ -56,19 +65,19 @@
           <span></span><span></span><span></span>
         </button>
         <div class="topbar-title">
-          <h1>VIDEO DIGITAL</h1>
-          <p>Sistemas Multimedia — Explorando a tecnologia por tras da imagem em movimento.</p>
+          <h1>VÍDEO DIGITAL</h1>
+          <p>Sistemas Multimídia — Explorando a tecnologia por trás da imagem em movimento.</p>
         </div>
-        <div class="topbar-meta">Ciencia da Computacao</div>
+        <div class="topbar-meta">Ciência da Computação</div>
       </header>
 
       <section class="hero" id="inicio">
         <div class="hero-copy">
-          <p class="kicker">Apresentacao universitaria interativa</p>
-          <h2>A tecnologia por tras da imagem em movimento</h2>
-          <p class="lede">Este laboratorio visual explica, demonstra e reproduz os fundamentos do video digital: quadros, FPS, resolucao, compressao, codecs e reproducao.</p>
+          <p class="kicker">Apresentação universitária interativa</p>
+          <h2>A tecnologia por trás da imagem em movimento</h2>
+          <p class="lede">Este laboratório visual explica, demonstra e reproduz os fundamentos do vídeo digital: quadros, FPS, resolução, compressão, codecs e reprodução.</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#introducao">Comecar percurso</a>
+            <a class="btn primary" href="#introducao">Começar percurso</a>
             <a class="btn ghost" href="#demonstracao">Ir ao player</a>
           </div>
         </div>
@@ -85,36 +94,36 @@
 
       <section class="module" id="introducao" data-module="1">
         <header class="module-head">
-          <span class="module-tag">Modulo 01</span>
-          <h2>O que e video digital?</h2>
-          <p>Video digital e uma sequencia de imagens estaticas — os quadros — exibida em ritmo suficiente para o cerebro interpretar movimento continuo.</p>
+          <span class="module-tag">Módulo 01</span>
+          <h2>O que é vídeo digital?</h2>
+          <p>Vídeo digital é uma sequência de imagens estáticas — os quadros — exibida em ritmo suficiente para o cérebro interpretar movimento contínuo.</p>
         </header>
 
         <div class="grid-2">
           <article class="card">
             <h3>Quadro (frame)</h3>
-            <p>Cada quadro e uma fotografia digital. A 24 FPS, um segundo de video contem 24 imagens distintas. A persistencia retiniana e o processamento cerebral unem esses recortes em movimento.</p>
+            <p>Cada quadro é uma fotografia digital. A 24 FPS, um segundo de vídeo contem 24 imagens distintas. A persistência retiniana e o processamento cerebral unem esses recortes em movimento.</p>
           </article>
           <article class="card">
             <h3>Imagem e movimento</h3>
-            <p>Nao existe movimento real no arquivo: existe amostragem temporal. Quanto mais amostras por segundo, mais suave a transicao entre posicoes.</p>
+            <p>Não existe movimento real no arquivo: existe amostragem temporal. Quanto mais amostras por segundo, mais suave a transição entre posicoes.</p>
           </article>
           <article class="card">
-            <h3>Representacao digital</h3>
-            <p>Cada quadro e uma matriz de pixels. Cada pixel guarda valores de cor (RGB ou YCbCr). O video e, portanto, uma sequencia de matrizes no tempo, sincronizada com uma trilha de audio.</p>
+            <h3>Representação digital</h3>
+            <p>Cada quadro é uma matriz de pixels. Cada pixel guarda valores de cor (RGB ou YCbCr). O vídeo é, portanto, uma sequência de matrizes no tempo, sincronizada com uma trilha de áudio.</p>
           </article>
           <article class="card">
-            <h3>Audio no video</h3>
-            <p>O audio e um fluxo paralelo de amostras sonoras. O contêiner alinha timestamps de video e audio para que boca e fala coincidam — o lip sync.</p>
+            <h3>Áudio no vídeo</h3>
+            <p>O áudio é um fluxo paralelo de amostras sonoras. O contêiner alinha timestamps de vídeo e áudio para que boca e fala coincidam — o lip sync.</p>
           </article>
         </div>
 
         <div class="compare-strip">
           <article class="card contrast">
-            <h3>Analogico</h3>
+            <h3>Analógico</h3>
             <ul>
-              <li>Sinal continuo de tensao</li>
-              <li>Degradacao a cada copia</li>
+              <li>Sinal contínuo de tensão</li>
+              <li>Degradação a cada cópia</li>
               <li>VHS, Betacam, sinal composto</li>
             </ul>
           </article>
@@ -122,27 +131,27 @@
             <h3>Digital</h3>
             <ul>
               <li>Amostras discretas e quantizadas</li>
-              <li>Copias identicas ao original</li>
-              <li>Arquivos, streaming, edicao nao linear</li>
+              <li>Cópias idênticas ao original</li>
+              <li>Arquivos, streaming, edição não linear</li>
             </ul>
           </article>
         </div>
 
         <article class="panel demo-panel">
           <div class="panel-head">
-            <h3>Demonstracao: quadros viram movimento</h3>
-            <p>Observe a tira de quadros e, ao lado, a mesma sequencia reproduzida em loop.</p>
+            <h3>Demonstração: quadros viram movimento</h3>
+            <p>Observe a tira de quadros e, ao lado, a mesma sequência reproduzida em loop.</p>
           </div>
           <div class="frame-lab">
             <div>
-              <p class="label">Sequencia de quadros</p>
+              <p class="label">Sequência de quadros</p>
               <canvas id="filmstrip" width="720" height="120" aria-label="Tira de quadros de uma bola em movimento"></canvas>
             </div>
             <div>
-              <p class="label">Reproducao continua</p>
-              <canvas id="framePlay" width="320" height="180" aria-label="Animacao formada pelos quadros"></canvas>
+              <p class="label">Reprodução contínua</p>
+              <canvas id="framePlay" width="320" height="180" aria-label="Animação formada pelos quadros"></canvas>
               <div class="inline-controls">
-                <button type="button" class="btn tiny" id="btnToggleFrames">Pausar sequencia</button>
+                <button type="button" class="btn tiny" id="btnToggleFrames">Pausar sequência</button>
                 <span class="readout" id="frameReadout">quadro 1 / 12</span>
               </div>
             </div>
@@ -152,26 +161,26 @@
 
       <section class="module" id="funcionamento" data-module="2">
         <header class="module-head">
-          <span class="module-tag">Modulo 02</span>
-          <h2>Como funciona o video digital?</h2>
-          <p>Do sensor da camera ate a tela, o video percorre captura, digitalizacao, compressao, armazenamento e reproducao. Selecione cada etapa.</p>
+          <span class="module-tag">Módulo 02</span>
+          <h2>Como funciona o vídeo digital?</h2>
+          <p>Do sensor da câmera até a tela, o vídeo percorre captura, digitalização, compressão, armazenamento e reprodução. Selecione cada etapa.</p>
         </header>
 
-        <div class="pipeline" id="pipeline" role="tablist" aria-label="Etapas do video digital">
+        <div class="pipeline" id="pipeline" role="tablist" aria-label="Etapas do vídeo digital">
           <button type="button" class="pipe-step is-active" role="tab" aria-selected="true" data-step="0">
             <span>01</span> Captura
           </button>
           <button type="button" class="pipe-step" role="tab" aria-selected="false" data-step="1">
-            <span>02</span> Digitalizacao
+            <span>02</span> Digitalização
           </button>
           <button type="button" class="pipe-step" role="tab" aria-selected="false" data-step="2">
-            <span>03</span> Compressao
+            <span>03</span> Compressão
           </button>
           <button type="button" class="pipe-step" role="tab" aria-selected="false" data-step="3">
             <span>04</span> Arquivo
           </button>
           <button type="button" class="pipe-step" role="tab" aria-selected="false" data-step="4">
-            <span>05</span> Reproducao
+            <span>05</span> Reprodução
           </button>
         </div>
 
@@ -186,30 +195,30 @@
 
       <section class="module" id="fps" data-module="3">
         <header class="module-head">
-          <span class="module-tag">Modulo 03</span>
+          <span class="module-tag">Módulo 03</span>
           <h2>Taxa de quadros (FPS)</h2>
-          <p>FPS (Frames Per Second) e o numero de imagens distintas exibidas a cada segundo. A animacao abaixo realmente atualiza no ritmo escolhido.</p>
+          <p>FPS (Frames Per Second) é o número de imagens distintas exibidas a cada segundo. A animação abaixo realmente atualiza no ritmo escolhido.</p>
         </header>
 
         <div class="grid-3">
           <article class="card">
             <h3>24 FPS</h3>
-            <p>Padrao cinematografico. Movimento com textura de cinema, motion blur natural.</p>
+            <p>Padrão cinematográfico. Movimento com textura de cinema, motion blur natural.</p>
           </article>
           <article class="card">
             <h3>30 FPS</h3>
-            <p>Comum em TV, webcams e muitas gravacoes cotidianas. Compromisso entre fluidez e volume de dados.</p>
+            <p>Comum em TV, webcams e muitas gravações cotidianas. Compromisso entre fluidez e volume de dados.</p>
           </article>
           <article class="card">
             <h3>60 FPS</h3>
-            <p>Jogos, esportes e interfaces. Transicoes nítidas e menor persistencia entre posicoes.</p>
+            <p>Jogos, esportes e interfaces. Transições nítidas e menor persistência entre posicoes.</p>
           </article>
         </div>
 
         <article class="panel demo-panel">
           <div class="panel-head">
-            <h3>Laboratorio de FPS</h3>
-            <p>Arraste o controle. O objeto so e redesenhado na taxa selecionada — o restante do site continua a 60 Hz do navegador.</p>
+            <h3>Laboratório de FPS</h3>
+            <p>Arraste o controle. O objeto só é redesenhado na taxa selecionada — o restante do site continua a 60 Hz do navegador.</p>
           </div>
           <div class="fps-lab">
             <canvas id="fpsCanvas" width="860" height="320" aria-label="Objeto animado em diferentes taxas de quadros"></canvas>
@@ -233,30 +242,30 @@
 
       <section class="module" id="resolucao" data-module="4">
         <header class="module-head">
-          <span class="module-tag">Modulo 04</span>
-          <h2>Resolucao e pixels</h2>
-          <p>Pixel e o menor ponto de uma imagem digital. Resolucao descreve quantos pixels existem na horizontal e na vertical.</p>
+          <span class="module-tag">Módulo 04</span>
+          <h2>Resolução e pixels</h2>
+          <p>Pixel é o menor ponto de uma imagem digital. Resolução descreve quantos pixels existem na horizontal e na vertical.</p>
         </header>
 
         <div class="grid-2">
           <article class="card">
             <h3>Matriz de pixels</h3>
-            <p>Uma imagem Full HD tem 1920 colunas e 1080 linhas — cerca de 2,07 milhoes de pixels por quadro. Em 30 FPS, isso sao mais de 62 milhoes de pixels por segundo antes da compressao.</p>
+            <p>Uma imagem Full HD tem 1920 colunas e 1080 linhas — cerca de 2,07 milhões de pixels por quadro. Em 30 FPS, isso são mais de 62 milhões de pixels por segundo antes da compressão.</p>
           </article>
           <article class="card">
             <h3>Densidade e detalhe</h3>
-            <p>Mais pixels aumentam a capacidade de representar bordas, texturas e texto. Em telas pequenas a diferenca diminui; em projetores e monitores grandes ela fica evidente.</p>
+            <p>Mais pixels aumentam a capacidade de representar bordas, texturas e texto. Em telas pequenas a diferença diminui; em projetores e monitores grandes ela fica evidente.</p>
           </article>
         </div>
 
         <article class="panel demo-panel">
           <div class="panel-head">
-            <h3>Comparacao visual de resolucao</h3>
-            <p>A mesma cena e reamostrada. Nao e um texto descrevendo nitidez: a imagem realmente perde amostras.</p>
+            <h3>Comparação visual de resolução</h3>
+            <p>A mesma cena é reamostrada. Não é um texto descrevendo nitidez: a imagem realmente perde amostras.</p>
           </div>
           <div class="res-lab">
             <canvas id="resCanvas" width="960" height="420" aria-label="Cena renderizada em diferentes resolucoes"></canvas>
-            <div class="res-controls" role="tablist" aria-label="Selecionar resolucao">
+            <div class="res-controls" role="tablist" aria-label="Selecionar resolução">
               <button type="button" class="chip" data-res="480">480p</button>
               <button type="button" class="chip" data-res="720">720p</button>
               <button type="button" class="chip is-active" data-res="1080">1080p</button>
@@ -270,23 +279,23 @@
 
       <section class="module" id="compressao" data-module="5">
         <header class="module-head">
-          <span class="module-tag">Modulo 05</span>
-          <h2>Compressao de video</h2>
-          <p>Sem compressao, video HD ocupa espaco proibitivo. Codecs eliminam redundancia espacial (dentro do quadro) e temporal (entre quadros).</p>
+          <span class="module-tag">Módulo 05</span>
+          <h2>Compressão de vídeo</h2>
+          <p>Sem compressão, vídeo HD ocupa espaço proibitivo. Codecs eliminam redundância espacial (dentro do quadro) e temporal (entre quadros).</p>
         </header>
 
         <div class="grid-2">
           <article class="card">
             <h3>Com perdas (lossy)</h3>
-            <p>Descarta informacao que o olho tende a ignorar. H.264, HEVC e AV1 operam assim. Permite streaming, mas qualidade cai se o bitrate for insuficiente.</p>
+            <p>Descarta informação que o olho tende a ignorar. H.264, HEVC e AV1 operam assim. Permite streaming, mas qualidade cai se o bitrate for insuficiente.</p>
           </article>
           <article class="card">
             <h3>Sem perdas (lossless)</h3>
-            <p>Reconstroi o sinal original bit a bit. Util em mastering e arquivos intermediarios, porem gera arquivos muito maiores.</p>
+            <p>Reconstroi o sinal original bit a bit. Útil em mastering e arquivos intermediários, porém gera arquivos muito maiores.</p>
           </article>
           <article class="card">
-            <h3>Redundancia</h3>
-            <p>Fundos estaticos, ceu uniforme e objetos parados repetem dados. Motion estimation descreve o deslocamento em vez de reenviar o bloco inteiro.</p>
+            <h3>Redundância</h3>
+            <p>Fundos estáticos, céu uniforme e objetos parados repetem dados. Motion estimation descreve o deslocamento em vez de reenviar o bloco inteiro.</p>
           </article>
           <article class="card">
             <h3>Tamanho x qualidade</h3>
@@ -297,13 +306,13 @@
         <article class="panel demo-panel">
           <div class="panel-head">
             <h3>Original versus comprimido</h3>
-            <p>Estimativa para 10 segundos de video 1080p 30 FPS, 24 bits por pixel, sem audio.</p>
+            <p>Estimativa para 10 segundos de vídeo 1080p 30 FPS, 24 bits por pixel, sem áudio.</p>
           </div>
           <div class="comp-lab">
             <div class="file-card">
               <h4>Arquivo original</h4>
               <p class="file-size" id="rawSize">890 MB</p>
-              <p>Sem compressao (RGB bruto)</p>
+              <p>Sem compressão (RGB bruto)</p>
               <div class="bar-track"><div class="bar raw" id="barRaw"></div></div>
             </div>
             <div class="file-card accent">
@@ -316,20 +325,20 @@
           <div class="comp-controls">
             <label for="bitrateSlider">Bitrate do arquivo comprimido</label>
             <input type="range" id="bitrateSlider" min="1" max="20" step="0.1" value="6.4">
-            <p class="hint" id="compHint">Reducao de cerca de 99%. Qualidade tipica de streaming HD.</p>
+            <p class="hint" id="compHint">Redução de cerca de 99%. Qualidade típica de streaming HD.</p>
           </div>
         </article>
       </section>
 
       <section class="module" id="codecs" data-module="6">
         <header class="module-head">
-          <span class="module-tag">Modulo 06</span>
+          <span class="module-tag">Módulo 06</span>
           <h2>Codecs e formatos</h2>
-          <p>O codec compacta e descompacta o sinal. O formato (contêiner) empacota video, audio, legendas e metadados em um arquivo.</p>
+          <p>O codec compacta e descompacta o sinal. O formato (contêiner) empacota vídeo, áudio, legendas e metadados em um arquivo.</p>
         </header>
 
         <div class="callout">
-          <p><strong>Analogia:</strong> o codec e o idioma em que a imagem foi escrita. O contêiner e a caixa que transporta essa escrita junto com o som e os capitulos.</p>
+          <p><strong>Analogia:</strong> o codec é o idioma em que a imagem foi escrita. O contêiner é a caixa que transporta essa escrita junto com o som e os capítulos.</p>
         </div>
 
         <h3 class="subhead">Codecs</h3>
@@ -338,25 +347,25 @@
             <h3>H.264 / AVC</h3>
             <p class="meta">ISO/IEC 14496-10</p>
             <ul>
-              <li>Caracteristica: equilibrio entre qualidade e compatibilidade</li>
+              <li>Característica: equilibrio entre qualidade e compatibilidade</li>
               <li>Vantagem: reproduz em praticamente qualquer dispositivo</li>
-              <li>Uso: YouTube, Blu-ray, cameras, videoconferencia</li>
+              <li>Uso: YouTube, Blu-ray, câmeras, videoconferência</li>
             </ul>
           </article>
           <article class="card codec">
             <h3>H.265 / HEVC</h3>
             <p class="meta">ISO/IEC 23008-2</p>
             <ul>
-              <li>Caracteristica: cerca de 50% menos bitrate que H.264</li>
+              <li>Característica: cerca de 50% menos bitrate que H.264</li>
               <li>Vantagem: 4K e HDR com arquivos menores</li>
-              <li>Uso: streaming 4K, broadcast, Apple, cameras recentes</li>
+              <li>Uso: streaming 4K, broadcast, Apple, câmeras recentes</li>
             </ul>
           </article>
           <article class="card codec">
             <h3>AV1</h3>
             <p class="meta">AOMedia, royalty-free</p>
             <ul>
-              <li>Caracteristica: eficiencia moderna sem royalties</li>
+              <li>Característica: eficiência moderna sem royalties</li>
               <li>Vantagem: economia de banda em escala</li>
               <li>Uso: YouTube, Netflix, navegadores atuais</li>
             </ul>
@@ -367,92 +376,162 @@
         <div class="grid-4">
           <article class="card">
             <h3>MP4</h3>
-            <p>Baseado em MPEG-4 Part 14. Padrao da web e do mobile. Costuma carregar H.264 ou HEVC + AAC.</p>
+            <p>Baseado em MPEG-4 Part 14. Padrão da web e do mobile. Costuma carregar H.264 ou HEVC + AAC.</p>
           </article>
           <article class="card">
             <h3>MKV</h3>
-            <p>Matroska. Flexivel: multiplos audios, legendas e capitulos. Popular em arquivos locais.</p>
+            <p>Matroska. Flexível: múltiplos áudios, legendas e capítulos. Popular em arquivos locais.</p>
           </article>
           <article class="card">
             <h3>MOV</h3>
-            <p>QuickTime. Forte no ecossistema de producao Apple e em cameras profissionais.</p>
+            <p>QuickTime. Forte no ecossistema de produção Apple e em câmeras profissionais.</p>
           </article>
           <article class="card">
             <h3>WebM</h3>
-            <p>Otimizado para a web. Normalmente VP9 ou AV1 com audio Opus.</p>
+            <p>Otimizado para a web. Normalmente VP9 ou AV1 com áudio Opus.</p>
           </article>
         </div>
       </section>
 
       <section class="module" id="midias" data-module="7">
         <header class="module-head">
-          <span class="module-tag">Modulo 07</span>
-          <h2>Midias digitais</h2>
-          <p>Depois de comprimido, o video viaja por armazenamento local, midia removivel, nuvem ou redes de streaming ate o dispositivo de reproducao.</p>
+          <span class="module-tag">Módulo 07</span>
+          <h2>Mídias digitais</h2>
+          <p>Depois de comprimido, o vídeo viaja por armazenamento local, mídia removível, nuvem ou redes de streaming até o dispositivo de reprodução.</p>
         </header>
 
-        <div class="media-flow" aria-label="Fluxo de armazenamento, transmissao e reproducao">
+        <div class="media-flow" aria-label="Fluxo de armazenamento, transmissao e reprodução">
           <article class="card media-node">
             <h3>SSD e HD</h3>
-            <p>SSD oferece leitura rapida para edicao. HD ainda armazena arquivos grandes a custo menor.</p>
+            <p>SSD oferece leitura rápida para edição. HD ainda armazena arquivos grandes a custo menor.</p>
           </article>
           <article class="card media-node">
-            <h3>Cartoes e pendrives</h3>
-            <p>Cartoes SD/CFexpress nas cameras. Pendrives para transporte pontual, com limite de durabilidade e velocidade.</p>
+            <h3>Cartões e pendrives</h3>
+            <p>Cartões SD/CFexpress nas câmeras. Pendrives para transporte pontual, com limite de durabilidade e velocidade.</p>
           </article>
           <article class="card media-node">
             <h3>Nuvem</h3>
-            <p>Copias remotas, colaboracao e backup. A entrega depende da rede e da politica de transcodificacao.</p>
+            <p>Cópias remotas, colaboração e backup. A entrega depende da rede e da politica de transcodificação.</p>
           </article>
           <article class="card media-node">
             <h3>Streaming</h3>
-            <p>O arquivo nao precisa baixar por completo. Adaptive bitrate troca a qualidade conforme a banda.</p>
+            <p>O arquivo não precisa baixar por completo. Adaptive bitrate troca a qualidade conforme a banda.</p>
           </article>
           <article class="card media-node">
-            <h3>Reproducao local</h3>
-            <p>Player le o contêiner, decodifica o codec e envia quadros a GPU e amostras ao dispositivo de audio.</p>
+            <h3>Reprodução local</h3>
+            <p>Player le o contêiner, decodifica o codec e envia quadros a GPU e amostras ao dispositivo de áudio.</p>
           </article>
         </div>
 
         <article class="panel">
           <h3>Caminho dos dados</h3>
           <ol class="flow-list">
-            <li>Gravacao no cartao da camera</li>
-            <li>Copia para SSD da estacao de edicao</li>
-            <li>Exportacao comprimida (H.264/HEVC/AV1)</li>
+            <li>Gravação no cartão da câmera</li>
+            <li>Cópia para SSD da estacao de edição</li>
+            <li>Exportação comprimida (H.264/HEVC/AV1)</li>
             <li>Upload para CDN ou arquivo local</li>
-            <li>Decodificacao no aparelho do espectador</li>
+            <li>Decodificação no aparelho do espectador</li>
           </ol>
         </article>
       </section>
 
       <section class="module" id="demonstracao" data-module="8">
         <header class="module-head">
-          <span class="module-tag">Modulo 08</span>
-          <h2>Demonstracao pratica</h2>
-          <p>Player com controles reais sincronizados ao elemento HTML5 video. Timeline, volume e tela cheia operam sobre o arquivo de fato.</p>
+          <span class="module-tag">Módulo 08</span>
+          <h2>Demonstração prática</h2>
+          <p>Player com controles reais sincronizados ao elemento HTML5 vídeo. Timeline, volume e tela cheia operam sobre o arquivo de fato.</p>
         </header>
 
-      <section class="module" id="laboratorio">
-  <header class="module-head">
-    <span class="module-tag">Midias do prototipo</span>
-    <h2>Laboratorio de midias</h2>
-    <p>As seis midias do prototipo, produzidas pela equipe: imagem matricial, imagem vetorial, audio, musica MIDI, video e animacao.</p>
-  </header>
 
-  <article class="panel demo-panel">
+        <div class="player" id="player" role="region" aria-label="Reprodutor de vídeo">
+          <div class="player-stage" id="playerStage">
+            <video id="media" playsinline preload="metadata" poster="">
+              <source src="assets/demo.mp4" type="video/mp4">
+              Seu navegador não reproduz vídeo HTML5.
+            </video>
+            <div class="player-overlay" id="playerOverlay">
+              <button type="button" class="big-play" id="btnBigPlay" aria-label="Reproduzir">
+                <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 18l22 14-22 14z" fill="currentColor"/></svg>
+              </button>
+              <p class="player-state" id="playerState">Pausado</p>
+            </div>
+            <p class="player-error" id="playerError" hidden>Não foi possível carregar o vídeo. Sirva o site por um servidor local.</p>
+          </div>
+
+          <div class="player-controls">
+            <div class="timeline" id="timeline">
+              <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Posicao do vídeo">
+              <div class="timeline-fill" id="seekFill"></div>
+            </div>
+            <div class="player-bar">
+              <div class="player-group">
+                <button type="button" class="icon-btn" id="btnPlay" aria-label="Reproduzir">
+                  <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" hidden><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                </button>
+                <button type="button" class="icon-btn" id="btnBack" aria-label="Retroceder 10 segundos">-10s</button>
+                <button type="button" class="icon-btn" id="btnFwd" aria-label="Avancar 10 segundos">+10s</button>
+                <span class="time" id="timeLabel">00:00 / 00:00</span>
+              </div>
+              <div class="player-group">
+                <button type="button" class="icon-btn" id="btnMute" aria-label="Silenciar">
+                  <svg class="icon-vol" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M5 10v4h4l5 4V6L9 10H5zm11.5 2a3.5 3.5 0 00-1.5-2.9v5.8A3.5 3.5 0 0016.5 12z"/></svg>
+                </button>
+                <input type="range" id="volume" min="0" max="1" step="0.01" value="0.85" aria-label="Volume">
+                <button type="button" class="icon-btn" id="btnFs" aria-label="Tela cheia">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm12 0h-2v3h-3v2h5v-5zM7 7h3V5H5v5h2V7zm12-2h-5v2h3v3h2V5z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="module" id="laboratorio">
+        <header class="module-head">
+          <span class="module-tag">Curso de mídias digitais</span>
+          <h2>Laboratório de mídias</h2>
+          <p>Escolha uma aba: cada módulo traz a explicação do conteúdo e a mídia produzida pela equipe para testar. Itens: A e B (imagem), C (áudio), D (MIDI), E (vídeo) e F (animação).</p>
+        </header>
+        <div class="lab-tabs" role="tablist" aria-label="Módulos do laboratório de mídias"><button type="button" role="tab" id="tab-imagem" aria-controls="lab-imagem" aria-selected="true" tabindex="0" data-tab="imagem">A e B · Matricial × SVG</button><button type="button" role="tab" id="tab-audio" aria-controls="lab-audio" aria-selected="false" tabindex="-1" data-tab="audio">Áudio digitalizado</button><button type="button" role="tab" id="tab-midi" aria-controls="lab-midi" aria-selected="false" tabindex="-1" data-tab="midi">Música (MIDI)</button><button type="button" role="tab" id="tab-video" aria-controls="lab-video" aria-selected="false" tabindex="-1" data-tab="video">Vídeo</button><button type="button" role="tab" id="tab-animacao" aria-controls="lab-animacao" aria-selected="false" tabindex="-1" data-tab="animacao">Animação</button></div>
+        <div class="lab-panel" id="lab-imagem" role="tabpanel" aria-labelledby="tab-imagem">
+<header class="lab-head"><span class="module-tag">Aula 1 · Itens A e B</span><h3>Imagem matricial × arquivo SVG</h3>
+<p>Existem duas maneiras de guardar uma imagem no computador: como uma <strong>grade de pixels</strong> (matricial) ou como uma <strong>descrição matemática de formas</strong> (vetorial).</p></header>
+<div class="grid-2">
+<article class="card"><h3>A · Imagem matricial (bitmap)</h3>
+<p>É uma matriz de pontos chamados <strong>pixels</strong>; cada pixel guarda uma cor. É o formato natural de fotos, capturas de tela e imagens com muitos detalhes e degradês.</p>
+<ul><li><strong>Resolução:</strong> largura × altura em pixels (ex.: 320 × 180).</li>
+<li><strong>Profundidade de cor:</strong> bits por pixel. 8 bits = 256 cores; 24 bits (RGB) ≈ 16,7 milhões; 32 bits = RGB + transparência (alfa).</li>
+<li><strong>Tamanho bruto:</strong> largura × altura × bits ÷ 8. Uma imagem 1920×1080 em 24 bits ocupa ≈ 6 MB sem compressão.</li>
+<li><strong>Ao ampliar:</strong> aparecem quadradinhos (serrilhado) ou borrão, porque a informação que não existe precisa ser inventada.</li>
+<li><strong>Formatos:</strong> BMP (sem compressão), PNG (sem perdas, com transparência), JPEG (com perdas, ideal para fotos), GIF (256 cores, animação simples), WebP/AVIF (modernos).</li></ul></article>
+<article class="card"><h3>B · Arquivo SVG (vetorial)</h3>
+<p>SVG (<em>Scalable Vector Graphics</em>) é um arquivo de <strong>texto XML</strong> que descreve linhas, curvas, círculos, retângulos e cores. O navegador redesenha a imagem do zero em qualquer tamanho.</p>
+<ul><li><strong>Escalável:</strong> o mesmo arquivo serve para um ícone e para um outdoor, sem perder nitidez.</li>
+<li><strong>Leve</strong> para logos, ícones, gráficos e ilustrações simples; pesado para fotos.</li>
+<li><strong>Editável</strong> em editor de texto, estilizável com CSS e animável com JavaScript.</li>
+<li><strong>Acessível e indexável:</strong> o texto dentro do SVG pode ser lido por buscadores e leitores de tela.</li>
+<li>Exemplo mínimo: <code>&lt;circle cx="50" cy="50" r="40" fill="#00c8ff"/&gt;</code></li></ul></article></div>
+<div class="table-wrap"><table class="lab-table"><thead><tr><th></th><th>Matricial</th><th>Vetorial (SVG)</th></tr></thead><tbody>
+<tr><td>Base</td><td>Pixels</td><td>Fórmulas e formas</td></tr>
+<tr><td>Ao ampliar</td><td>Perde qualidade</td><td>Continua nítida</td></tr>
+<tr><td>Melhor uso</td><td>Fotos, texturas</td><td>Logos, ícones, gráficos</td></tr>
+<tr><td>Tamanho do arquivo</td><td>Cresce com a resolução</td><td>Cresce com a complexidade</td></tr>
+<tr><td>Programas</td><td>Photoshop, GIMP</td><td>Illustrator, Inkscape, editor de texto</td></tr></tbody></table></div>
+<article class="panel demo-panel">
     <div class="panel-head">
-      <h3>A e B — Imagem matricial x arquivo SVG</h3>
-      <p>Aumente o zoom para comparar a imagem PNG com o arquivo SVG enviado. O SVG fornecido incorpora uma imagem raster.</p>
+      <h3>A e B — Foto em PNG e arquivo SVG</h3>
+      <p>Use o zoom para comparar os arquivos: o SVG fornecido incorpora a mesma foto em PNG, então o conteúdo também depende da resolução.</p>
     </div>
     <div class="grid-2 zoom-lab">
       <figure class="zoom-box">
-        <div class="zoom-view raster"><img src="assets/img/cena-matricial.png" alt="Imagem enviada em formato PNG" width="819" height="1456"></div>
-        <figcaption>Imagem raster (PNG, 819 x 1456 pixels)</figcaption>
+        <div class="zoom-view raster"><img src="assets/img/cena-matricial.png" alt="Rua fotografada em imagem PNG" width="819" height="1456"></div>
+        <figcaption>PNG (819 x 1456 pixels)</figcaption>
       </figure>
       <figure class="zoom-box">
-        <div class="zoom-view"><img src="assets/img/camera-vetorial.svg" alt="Imagem enviada em formato SVG com raster incorporado" width="819" height="1456"></div>
-        <figcaption>Imagem raster incorporada em SVG (819 x 1456)</figcaption>
+        <div class="zoom-view"><img src="assets/img/camera-vetorial.svg" alt="A mesma foto da rua em SVG com imagem PNG incorporada" width="819" height="1456"></div>
+        <figcaption>SVG com a mesma imagem PNG incorporada (819 x 1456 pixels)</figcaption>
       </figure>
     </div>
     <div class="inline-controls">
@@ -465,20 +544,37 @@
       <a class="btn tiny download-btn" href="assets/img/camera-vetorial.svg" download="imagem.svg">Baixar arquivo SVG (PNG incorporado)</a>
     </div>
   </article>
-
-  <div class="media-grid">
-    <article class="card media-card" id="audioLab">
+<article class="callout"><p><strong>Resumo:</strong> Matricial = pixels, ótimo para fotos, mas depende da resolução. SVG = formas matemáticas, escala sem perdas, ótimo para logos e ícones.</p></article>
+<div class="lab-pager"><span></span><button type="button" class="btn primary" data-goto="audio">Áudio digitalizado →</button></div></div><div class="lab-panel" id="lab-audio" role="tabpanel" aria-labelledby="tab-audio" hidden>
+<header class="lab-head"><span class="module-tag">Aula 2 · Item C</span><h3>Áudio digitalizado</h3>
+<p>O som é uma onda analógica contínua (variação da pressão do ar). Para o computador guardá-lo, a onda é convertida em números: a <strong>digitalização</strong>.</p></header>
+<div class="grid-3">
+<article class="card"><h3>1 · Amostragem</h3><p>Mede-se a amplitude da onda em intervalos iguais. A <strong>taxa de amostragem</strong> (Hz) é quantas medidas por segundo: telefone 8 kHz, CD 44,1 kHz, vídeo/estúdio 48 kHz.</p></article>
+<article class="card"><h3>2 · Quantização</h3><p>Cada amostra é arredondada para um valor inteiro. A <strong>profundidade em bits</strong> define os níveis: 8 bits = 256, 16 bits = 65.536, 24 bits ≈ 16,7 milhões. Menos bits = mais chiado.</p></article>
+<article class="card"><h3>3 · Codificação</h3><p>Os números são gravados em um formato: <strong>PCM</strong> puro (WAV, AIFF) ou comprimido (FLAC, MP3, AAC, OGG).</p></article></div>
+<article class="callout"><p><strong>Teorema de Nyquist:</strong> para reproduzir uma frequência, a taxa de amostragem precisa ser <strong>pelo menos o dobro</strong> dela. Como o ouvido humano chega a ~20 kHz, usa-se 44,1 kHz. Abaixo disso ocorre <em>aliasing</em> (distorção).</p></article>
+<div class="grid-2">
+<article class="card"><h3>Fórmulas</h3><ul><li><strong>Taxa de bits</strong> = amostragem × bits × canais.</li>
+<li>Qualidade de CD: 44.100 × 16 × 2 = 1.411 kbps.</li>
+<li><strong>Tamanho (PCM)</strong> = taxa de bits × duração ÷ 8.</li>
+<li>Nossa narração: 44.100 × 16 × 1 × 2,5 s ÷ 8 ≈ 220 KB.</li>
+<li><strong>Canais:</strong> mono (1), estéreo (2), surround 5.1.</li></ul></article>
+<article class="card"><h3>Formatos</h3><ul><li><strong>WAV / AIFF:</strong> sem compressão, qualidade total, arquivo grande.</li>
+<li><strong>FLAC / ALAC:</strong> compressão sem perdas (~50% menor).</li>
+<li><strong>MP3 / AAC / OGG / Opus:</strong> com perdas; usam o <em>modelo psicoacústico</em> para remover o que o ouvido quase não percebe.</li>
+<li>CBR = taxa constante; VBR = taxa variável.</li></ul></article></div>
+<article class="card media-card" id="audioLab">
       <div class="media-head">
         <div>
           <span class="media-tag">C</span>
-          <h3>Audio digitalizado</h3>
+          <h3>Áudio digitalizado</h3>
         </div>
         <span class="media-badge">WAV</span>
       </div>
-      <p>Narracao gravada e convertida em amostras (WAV, 44,1 kHz, 16 bits, mono). A forma de onda abaixo representa as amostras reais; clique nela para navegar.</p>
+      <p>Narração gravada é convertida em amostras (WAV, 44,1 kHz, 16 bits, mono). A forma de onda abaixo representa as amostras reais; clique nela para navegar.</p>
       <audio id="labAudio" preload="metadata" src="assets/audio/narracao.wav"></audio>
       <div class="wave-wrap">
-        <canvas id="waveCanvas" width="560" height="110" aria-label="Forma de onda da narracao"></canvas>
+        <canvas id="waveCanvas" width="560" height="110" aria-label="Forma de onda da narração"></canvas>
         <p class="wave-hint" id="waveHint">Carregando forma de onda...</p>
       </div>
       <div class="media-controls">
@@ -492,22 +588,70 @@
         <div><dt>Taxa de amostragem</dt><dd>44,1 kHz</dd></div>
         <div><dt>Profundidade</dt><dd>16 bits</dd></div>
         <div><dt>Canais</dt><dd>Mono</dd></div>
-        <div><dt>Duracao</dt><dd>2,5 s</dd></div>
+        <div><dt>Duração</dt><dd>2,5 s</dd></div>
       </dl>
       <div class="media-actions">
-        <a class="btn primary download-btn" href="assets/audio/narracao.wav" download="narracao.wav">Baixar audio (WAV)</a>
+        <a class="btn primary download-btn" href="assets/audio/narracao.wav" download="narracao.wav">Baixar áudio (WAV)</a>
       </div>
     </article>
+<article class="callout"><p><strong>Resumo:</strong> Digitalizar áudio = amostrar + quantizar + codificar. Mais amostras e mais bits = mais fidelidade e mais espaço.</p></article>
+<div class="lab-pager"><button type="button" class="btn ghost" data-goto="imagem">← A e B</button><button type="button" class="btn primary" data-goto="midi">Música (MIDI) →</button></div></div><div class="lab-panel" id="lab-midi" role="tabpanel" aria-labelledby="tab-midi" hidden>
+<header class="lab-head"><span class="module-tag">Aula 3 · Item D</span><h3>Música (MIDI)</h3>
+<p>MIDI (<em>Musical Instrument Digital Interface</em>, 1983) <strong>não guarda som</strong>: guarda <strong>instruções</strong> de como tocar, como uma partitura digital.</p></header>
+<section class="wave-section" id="ondas-sonoras">
+<h4 class="subhead">Ondas sonoras animadas</h4>
+<p>Todo som é uma vibração que se repete. A <strong>forma</strong> dessa onda define o <strong>timbre</strong>, isto é, o "jeito" de o som soar. Escolha uma onda abaixo e veja como ela se move; cada uma aparece com a sua descrição.</p>
+<div class="wave-lab" id="waveLab">
+        <div class="wave-lab-head">
+          <strong id="waveName">Onda quadrada</strong>
+          <span class="media-badge" id="waveMode">Forma ideal</span>
+        </div>
+        <canvas class="wave-stage" id="waveShape" width="1000" height="300" aria-label="Animação da onda sonora escolhida"></canvas>
+        <p class="wave-desc" id="waveDesc"></p>
+        <div class="wave-picker" role="radiogroup" aria-label="Escolher a onda sonora">
+          <button type="button" role="radio" aria-checked="true" data-wave="square"><canvas width="120" height="48"></canvas><span>Quadrada</span></button>
+          <button type="button" role="radio" aria-checked="false" data-wave="triangle"><canvas width="120" height="48"></canvas><span>Triangular</span></button>
+          <button type="button" role="radio" aria-checked="false" data-wave="sine"><canvas width="120" height="48"></canvas><span>Senoidal</span></button>
+          <button type="button" role="radio" aria-checked="false" data-wave="sawtooth"><canvas width="120" height="48"></canvas><span>Dente de serra</span></button>
+        </div>
+        <div class="control-row">
+          <label for="waveCycles">Ciclos na tela <strong id="waveCyclesLabel">3</strong>
+            <input type="range" id="waveCycles" min="1" max="8" step="1" value="3">
+          </label>
+          <label for="waveSpeed">Velocidade <strong id="waveSpeedLabel">1x</strong>
+            <input type="range" id="waveSpeed" min="0.25" max="3" step="0.25" value="1">
+          </label>
+        </div>
+        <div class="inline-controls">
+          <button type="button" class="btn tiny" id="waveToggle">Pausar animação</button>
+          <button type="button" class="btn tiny" id="waveLive" aria-pressed="false">Ver sinal real (ao tocar)</button>
+        </div>
+      </div>
 
-    <article class="card media-card" id="midiLab">
+</section>
+<div class="grid-2">
+<article class="card"><h3>Como funciona</h3><ul><li>Protocolo que liga teclados, sintetizadores, computadores e softwares de música.</li>
+<li><strong>Mensagens:</strong> <em>Note On</em> (nota + intensidade), <em>Note Off</em>, <em>Program Change</em> (troca de instrumento), <em>Control Change</em> (volume, pan, sustain), <em>Pitch Bend</em>.</li>
+<li><strong>16 canais</strong>, cada um com um instrumento. Notas de 0 a 127 (60 = Dó central); velocidade de 0 a 127.</li>
+<li><strong>General MIDI:</strong> padrão de 128 instrumentos para que o arquivo soe parecido em qualquer equipamento.</li>
+<li>O som é gerado por um <strong>sintetizador</strong> ou banco de timbres (<em>soundfont</em>), por isso varia de aparelho para aparelho. No nosso site, o navegador sintetiza as notas ao vivo.</li></ul></article>
+<article class="card"><h3>Arquivo .mid (SMF)</h3><p>Formato muito pequeno: poucos KB para a música inteira. Guarda trilhas, notas, durações, andamento (BPM) e instrumentos. Dá para trocar o andamento ou o instrumento sem perder qualidade, o que é impossível com áudio gravado.</p>
+<p style="margin-top:10px">Usos: composição, jogos, toques de celular, controle de luz em shows e ensino de música.</p></article></div>
+<div class="table-wrap"><table class="lab-table"><thead><tr><th></th><th>MIDI</th><th>Áudio digitalizado</th></tr></thead><tbody>
+<tr><td>Conteúdo</td><td>Comandos musicais</td><td>Amostras da onda sonora</td></tr>
+<tr><td>Tamanho</td><td>Minúsculo</td><td>Grande</td></tr>
+<tr><td>Voz humana e sons reais</td><td>Não grava</td><td>Grava</td></tr>
+<tr><td>Edição</td><td>Nota a nota, fácil</td><td>Mais limitada</td></tr>
+<tr><td>Fidelidade</td><td>Depende do sintetizador</td><td>Igual em qualquer lugar</td></tr></tbody></table></div>
+<article class="card media-card" id="midiLab">
       <div class="media-head">
         <div>
           <span class="media-tag">D</span>
-          <h3>Musica (MIDI)</h3>
+          <h3>Música (MIDI)</h3>
         </div>
         <span class="media-badge">MIDI</span>
       </div>
-      <p>O MIDI guarda notas e tempos, nao som gravado. Esta e uma faixa original em estilo chiptune acelerado (melodia, baixo, arpejo e bateria em 4 canais). O navegador le o arquivo e sintetiza as notas ao vivo.</p>
+      <p>O MIDI guarda notas e tempos, não som gravado. Esta é uma faixa original em estilo chiptune acelerado (melodia, baixo, arpejo e bateria em 4 canais). O navegador lê o arquivo e sintetiza as notas ao vivo.</p>
       <div class="track-meta">
         <span class="track-title">Tema Veloz</span>
         <span class="media-badge">Original</span>
@@ -540,7 +684,7 @@
         <label for="midiVolume">Volume <strong id="midiVolumeLabel">80%</strong>
           <input type="range" id="midiVolume" min="0" max="1" step="0.01" value="0.8">
         </label>
-        <label for="midiLoop">Repeticao
+        <label for="midiLoop">Repetição
           <select id="midiLoop">
             <option value="0">Tocar uma vez</option>
             <option value="1">Repetir em loop</option>
@@ -549,52 +693,86 @@
       </div>
       <div class="media-actions">
         <a class="btn primary download-btn" href="assets/midi/tema-veloz.mid" download="tema-veloz.mid">Baixar MIDI (MID)</a>
-        <button type="button" class="btn ghost" id="btnMidiWav">Baixar audio (WAV)</button>
+        <button type="button" class="btn ghost" id="btnMidiWav">Baixar áudio (WAV)</button>
       </div>
     </article>
-
-    <article class="card media-card" id="videoLab">
+<article class="callout"><p><strong>Resumo:</strong> MIDI = partitura digital: notas, tempos e instrumentos. Arquivo minúsculo e editável, mas o timbre depende de quem sintetiza.</p></article>
+<div class="lab-pager"><button type="button" class="btn ghost" data-goto="audio">← Áudio digitalizado</button><button type="button" class="btn primary" data-goto="video">Vídeo →</button></div></div><div class="lab-panel" id="lab-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+<header class="lab-head"><span class="module-tag">Aula 4 · Item E</span><h3>Vídeo</h3>
+<p>Vídeo digital é uma sequência de imagens (<strong>quadros</strong>) exibidas rápido o bastante para o cérebro perceber movimento, em geral junto com áudio. Os módulos 01 a 08 do site aprofundam o tema; aqui está o essencial.</p></header>
+<div class="grid-2">
+<article class="card"><h3>Parâmetros</h3><ul><li><strong>FPS:</strong> 24 (cinema), 30 (TV/web), 60 (jogos e fluidez).</li>
+<li><strong>Resolução:</strong> 480p, 720p, 1080p (Full HD), 2160p (4K). Proporção 16:9, 4:3 ou 9:16 (vertical).</li>
+<li><strong>Varredura:</strong> progressiva (quadro inteiro) ou entrelaçada.</li>
+<li><strong>Subamostragem de croma</strong> (4:2:0): guarda menos cor do que brilho, pois o olho percebe menos a cor.</li>
+<li><strong>Bitrate:</strong> dados por segundo; define qualidade e tamanho.</li></ul></article>
+<article class="card"><h3>Compressão e codecs</h3><ul><li><strong>Espacial:</strong> dentro do quadro (como o JPEG).</li>
+<li><strong>Temporal:</strong> entre quadros. Quadros <strong>I</strong> completos, <strong>P</strong> guardam a diferença para o anterior e <strong>B</strong> usam o anterior e o seguinte, com <em>estimativa de movimento</em>.</li>
+<li><strong>Codecs:</strong> H.264, H.265/HEVC, VP9, AV1.</li>
+<li><strong>Contêiner</strong> (MP4, MKV, MOV, WebM) empacota vídeo, áudio, legendas e metadados. Codec comprime; contêiner embala.</li>
+<li><strong>Streaming</strong> (HLS/DASH) ajusta a qualidade à conexão.</li></ul></article></div>
+<article class="callout"><p><strong>Por que comprimir?</strong> 1080p a 30 fps, 24 bits, sem compressão: 1920 × 1080 × 24 × 30 ≈ 1,5 Gbps (≈ 11 GB por minuto). Com H.264 o mesmo vídeo cabe em poucos Mbps.</p></article>
+<article class="card media-card" id="videoLab">
       <div class="media-head">
         <div>
           <span class="media-tag">E</span>
-          <h3>Video</h3>
+          <h3>Vídeo</h3>
         </div>
         <span class="media-badge">MP4</span>
       </div>
-      <p>Video gravado pela equipe. Reproduza aqui mesmo ou abra no player completo do modulo de demonstracao.</p>
+      <p>Vídeo gravado pela equipe. Reproduza aqui mesmo ou abra no player completo do módulo de demonstração.</p>
       <div class="mini-video">
         <video id="labVideo" controls playsinline preload="metadata">
           <source src="assets/demo.mp4" type="video/mp4">
-          Seu navegador nao reproduz video HTML5.
+          Seu navegador não reproduz vídeo HTML5.
         </video>
       </div>
       <dl class="media-specs">
-        <div><dt>Resolucao</dt><dd id="videoRes">—</dd></div>
-        <div><dt>Duracao</dt><dd id="videoDur">—</dd></div>
+        <div><dt>Resolução</dt><dd id="videoRes">—</dd></div>
+        <div><dt>Duração</dt><dd id="videoDur">—</dd></div>
         <div><dt>Codec</dt><dd>H.264</dd></div>
         <div><dt>Contêiner</dt><dd>MP4</dd></div>
       </dl>
       <div class="media-actions">
-        <a class="btn primary download-btn" href="assets/demo.mp4" download="demo.mp4">Baixar video (MP4)</a>
+        <a class="btn primary download-btn" href="assets/demo.mp4" download="demo.mp4">Baixar vídeo (MP4)</a>
         <a class="btn ghost" href="#demonstracao">Abrir no player</a>
       </div>
     </article>
-
-    <article class="card media-card" id="animLab">
+<article class="callout"><p><strong>Resumo:</strong> Vídeo = quadros + áudio, organizados por codec e contêiner. Mais fps e resolução = mais fluidez e detalhe, e mais dados.</p></article>
+<div class="lab-pager"><button type="button" class="btn ghost" data-goto="midi">← Música (MIDI)</button><button type="button" class="btn primary" data-goto="animacao">Animação →</button></div></div><div class="lab-panel" id="lab-animacao" role="tabpanel" aria-labelledby="tab-animacao" hidden>
+<header class="lab-head"><span class="module-tag">Aula 5 · Item F</span><h3>Animação</h3>
+<p>Animar é criar a ilusão de movimento ou transformação exibindo imagens sucessivas com pequenas diferenças. Diferente do vídeo, as imagens costumam ser <strong>criadas</strong>, não filmadas.</p></header>
+<div class="grid-2">
+<article class="card"><h3>Técnicas</h3><ul><li><strong>Quadro a quadro:</strong> cada imagem é desenhada. É o caso do nosso mascote, com 8 quadros num <em>sprite sheet</em>.</li>
+<li><strong>Interpolação (<em>tweening</em>):</strong> o animador define <em>keyframes</em> e o computador calcula os quadros intermediários.</li>
+<li><strong>Stop motion:</strong> fotografar objetos reais movendo-os um pouco a cada quadro.</li>
+<li><strong>3D:</strong> modelagem, <em>rigging</em> (esqueleto), animação, iluminação e renderização.</li>
+<li><strong>Captura de movimento</strong> e animação procedural (partículas, física).</li></ul></article>
+<article class="card"><h3>Conceitos-chave</h3><ul><li><strong>Sprite sheet:</strong> uma imagem com todos os quadros lado a lado; o programa mostra um recorte por vez.</li>
+<li><strong>FPS da animação:</strong> menos quadros = movimento mais "seco"; mais quadros = mais suave.</li>
+<li><strong>Loop:</strong> animação que volta ao início.</li>
+<li><strong>12 princípios (Disney):</strong> compressão e extensão, antecipação, encenação, aceleração e desaceleração, arcos, ação secundária, temporização, exagero, entre outros.</li></ul></article></div>
+<div class="table-wrap"><table class="lab-table"><thead><tr><th>Tecnologia</th><th>Uso</th></tr></thead><tbody>
+<tr><td>GIF / APNG / WebP animado</td><td>Animações curtas em loop</td></tr>
+<tr><td>Sprite sheet + Canvas</td><td>Jogos e animação controlada por código</td></tr>
+<tr><td>SVG + CSS/JS</td><td>Animação vetorial leve na web</td></tr>
+<tr><td>CSS (<code>@keyframes</code>)</td><td>Interfaces e microinterações</td></tr>
+<tr><td>WebGL / Three.js, Blender</td><td>3D interativo e produção profissional</td></tr></tbody></table></div>
+<article class="card media-card" id="animLab">
       <div class="media-head">
         <div>
           <span class="media-tag">F</span>
-          <h3>Animacao</h3>
+          <h3>Animação</h3>
         </div>
         <span class="media-badge">Sprite + GIF</span>
       </div>
-      <p>Mascote-camera animado quadro a quadro a partir de um sprite sheet proprio (8 quadros). Aqui a animacao e reproduzida em canvas, com controle de quadros e exportacao.</p>
+      <p>Mascote-camera animado quadro a quadro a partir de um sprite sheet proprio (8 quadros). Aqui a animação e reproduzida em canvas, com controle de quadros e exportação.</p>
       <div class="anim-stage">
         <canvas id="animCanvas" width="560" height="240" aria-label="Mascote animado em canvas"></canvas>
-        <img id="animGif" class="anim-gif" src="assets/anim/mascote.gif" alt="Mascote camera animado (GIF)" width="128" height="128" hidden>
+        <img id="animGif" class="anim-gif" src="assets/anim/mascote.gif" alt="Mascote câmera animado (GIF)" width="128" height="128" hidden>
       </div>
       <div class="inline-controls anim-view-toggle">
-        <label for="animView">Visualizacao</label>
+        <label for="animView">Visualização</label>
         <select id="animView">
           <option value="canvas">Canvas (sprite sheet)</option>
           <option value="gif">GIF exportado</option>
@@ -603,7 +781,7 @@
       </div>
       <div class="media-controls">
         <button type="button" class="btn tiny" id="btnAnimToggle">Pausar</button>
-        <button type="button" class="btn tiny" id="btnAnimStep">Proximo quadro</button>
+        <button type="button" class="btn tiny" id="btnAnimStep">Próximo quadro</button>
         <label for="animFps">Quadros por segundo <strong id="animFpsLabel">12</strong>
           <input type="range" id="animFps" min="2" max="24" step="1" value="12">
         </label>
@@ -613,87 +791,44 @@
       </div>
       <p class="readout" id="animStatus">Pronto para exportar</p>
       <div class="media-actions">
-        <button type="button" class="btn primary download-btn" id="btnAnimDownload">Baixar animacao (WebM)</button>
+        <button type="button" class="btn primary download-btn" id="btnAnimDownload">Baixar animação (WebM)</button>
         <button type="button" class="btn ghost download-btn" id="btnAnimPng">Baixar quadro (PNG)</button>
         <a class="btn ghost download-btn" href="assets/anim/mascote.gif" download="mascote.gif">Baixar GIF</a>
         <a class="btn ghost download-btn" href="assets/img/sprite-mascote.png" download="sprite-mascote.png">Baixar sprite sheet</a>
       </div>
     </article>
-  </div>
-</section>  
-
-        <div class="player" id="player" role="region" aria-label="Reprodutor de video">
-          <div class="player-stage" id="playerStage">
-            <video id="media" playsinline preload="metadata" poster="">
-              <source src="assets/demo.mp4" type="video/mp4">
-              Seu navegador nao reproduz video HTML5.
-            </video>
-            <div class="player-overlay" id="playerOverlay">
-              <button type="button" class="big-play" id="btnBigPlay" aria-label="Reproduzir">
-                <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 18l22 14-22 14z" fill="currentColor"/></svg>
-              </button>
-              <p class="player-state" id="playerState">Pausado</p>
-            </div>
-            <p class="player-error" id="playerError" hidden>Nao foi possivel carregar o video. Sirva o site por um servidor local.</p>
-          </div>
-
-          <div class="player-controls">
-            <div class="timeline" id="timeline">
-              <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Posicao do video">
-              <div class="timeline-fill" id="seekFill"></div>
-            </div>
-            <div class="player-bar">
-              <div class="player-group">
-                <button type="button" class="icon-btn" id="btnPlay" aria-label="Reproduzir">
-                  <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
-                  <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" hidden><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-                </button>
-                <button type="button" class="icon-btn" id="btnBack" aria-label="Retroceder 10 segundos">-10s</button>
-                <button type="button" class="icon-btn" id="btnFwd" aria-label="Avancar 10 segundos">+10s</button>
-                <span class="time" id="timeLabel">00:00 / 00:00</span>
-              </div>
-              <div class="player-group">
-                <button type="button" class="icon-btn" id="btnMute" aria-label="Silenciar">
-                  <svg class="icon-vol" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M5 10v4h4l5 4V6L9 10H5zm11.5 2a3.5 3.5 0 00-1.5-2.9v5.8A3.5 3.5 0 0016.5 12z"/></svg>
-                </button>
-                <input type="range" id="volume" min="0" max="1" step="0.01" value="0.85" aria-label="Volume">
-                <button type="button" class="icon-btn" id="btnFs" aria-label="Tela cheia">
-                  <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm12 0h-2v3h-3v2h5v-5zM7 7h3V5H5v5h2V7zm12-2h-5v2h3v3h2V5z"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+<article class="callout"><p><strong>Resumo:</strong> Animação = sequência de imagens criadas com pequenas diferenças. Quadro a quadro dá controle total; interpolação economiza trabalho.</p></article>
+<div class="lab-pager"><button type="button" class="btn ghost" data-goto="video">← Vídeo</button><span></span></div></div>
       </section>
 
       <section class="module" id="conclusao" data-module="9">
         <header class="module-head">
-          <span class="module-tag">Modulo 09</span>
-          <h2>Conclusao</h2>
-          <p>Video digital e amostragem no espaco (pixels) e no tempo (quadros), organizada por codecs e contêineres para caber em discos e redes.</p>
+          <span class="module-tag">Módulo 09</span>
+          <h2>Conclusão</h2>
+          <p>Vídeo digital é amostragem no espaço (pixels) e no tempo (quadros), organizada por codecs e contêineres para caber em discos e redes.</p>
         </header>
         <div class="grid-2">
           <article class="card">
             <h3>O que vimos</h3>
             <ul>
-              <li>Quadros criam a ilusao de movimento</li>
+              <li>Quadros criam a ilusão de movimento</li>
               <li>FPS define a densidade temporal</li>
-              <li>Resolucao define a densidade espacial</li>
-              <li>Compressao torna o video viavel</li>
-              <li>Codecs e contêineres tem papeis distintos</li>
+              <li>Resolução define a densidade espacial</li>
+              <li>Compressão torna o vídeo viável</li>
+              <li>Codecs e contêineres têm papéis distintos</li>
             </ul>
           </article>
           <article class="card">
             <h3>Para levar da aula</h3>
-            <p>Escolher FPS, resolucao e bitrate e um compromisso entre percepcao humana, capacidade de processamento e limite de armazenamento ou banda.</p>
+            <p>Escolher FPS, resolução e bitrate é um compromisso entre percepção humana, capacidade de processamento e limite de armazenamento ou banda.</p>
           </article>
         </div>
       </section>
 
       <section class="module" id="avaliacao" data-module="10">
         <header class="module-head">
-          <span class="module-tag">Modulo 10</span>
-          <h2>Avaliacao interativa</h2>
+          <span class="module-tag">Módulo 10</span>
+          <h2>Avaliação interativa</h2>
           <p>Em cada tentativa, cinco questões são sorteadas de um banco com quinze perguntas. Ao final, o sistema mostra o percentual de acertos.</p>
         </header>
 
@@ -708,7 +843,7 @@
       </section>
 
       <footer class="site-foot">
-        <p>Video Digital — Sistemas Multimedia. Ciencia da Computacao.</p>
+        <p>Vídeo Digital — Sistemas Multimídia. Ciência da Computação.</p>
         <div class="team">
           <h3>Equipe participante</h3>
           <ul>
@@ -723,7 +858,11 @@
   </div>
 
   <button type="button" class="to-top" id="toTop" aria-label="Voltar ao inicio">Topo</button>
-  <script src="js/app.js"></script>
-  <script src="js/midias.js"></script>
+  <script src="js/app.js?v=5"></script>
+  <script src="js/midias.js?v=5"></script>
+  <script src="js/abas.js?v=5"></script>
+  <script src="js/quiz-som.js?v=5"></script>
+  <script src="js/ondas.js?v=5"></script>
+  <script src="js/ead.js?v=5"></script>
 </body>
 </html>

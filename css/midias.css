@@ -206,9 +206,6 @@ select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
 .anim-stage {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 260px;
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
@@ -229,3 +226,94 @@ select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .anim-view-toggle .readout { margin-left: auto; font-variant-numeric: tabular-nums; }
 .anim-gif[hidden] { display: none; }
 .anim-stage canvas[hidden] { display: none; }
+
+/* ===== Abas do laboratorio (aulas separadas) ===== */
+.lab-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 12px;
+  margin-bottom: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.lab-tabs [role="tab"] {
+  flex: none;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lab-tabs [role="tab"]:hover { color: var(--text); border-color: var(--cyan); }
+.lab-tabs [role="tab"][aria-selected="true"] {
+  color: #04111d;
+  background: linear-gradient(90deg, var(--cyan), var(--blue));
+  border-color: transparent;
+}
+.lab-tabs [role="tab"]:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.lab-panel[hidden] { display: none; }
+.lab-panel > * + * { margin-top: 18px; }
+.lab-head h3 { font-size: 1.5rem; margin: 8px 0 8px; }
+.lab-head p { color: var(--muted); max-width: 46rem; margin: 0; }
+.lab-panel .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.table-wrap { overflow-x: auto; }
+.lab-table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 0.93rem; }
+.lab-table th, .lab-table td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; vertical-align: top; }
+.lab-table th { background: var(--panel); }
+.lab-table td { color: var(--muted); }
+.lab-table td:first-child { color: var(--text); font-weight: 600; }
+.lab-pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 8px; }
+.lab-panel code { background: rgba(0, 200, 255, 0.12); padding: 1px 6px; border-radius: 5px; font-size: 0.88em; }
+.nav-sub { display: flex; flex-direction: column; margin: 2px 0 6px 28px; border-left: 1px solid var(--line); }
+.nav-sublink { padding: 5px 12px; font-size: 0.85rem; color: var(--muted); }
+.nav-sublink:hover, .nav-sublink.is-active { color: var(--cyan); }
+@media (max-width: 900px) {
+  .lab-panel .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* ===== Ondas sonoras animadas (aba MIDI) ===== */
+.wave-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(10, 20, 34, 0.55);
+}
+.wave-lab-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.wave-lab-head strong { font-size: 1.1rem; }
+.wave-lab > canvas { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.wave-desc { margin: 0; color: var(--muted); min-height: 3.2em; }
+.wave-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.wave-picker button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.85rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.wave-picker button canvas { width: 100%; height: auto; border-radius: 8px; }
+.wave-picker button:hover { transform: translateY(-2px); border-color: var(--cyan); color: var(--text); }
+.wave-picker button.is-active { border-color: var(--cyan); color: var(--text); box-shadow: 0 0 0 2px rgba(0, 200, 255, 0.25); }
+.wave-picker button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+@media (max-width: 520px) {
+  .wave-picker { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-picker button { transition: none; }
+}

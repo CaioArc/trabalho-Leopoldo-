@@ -1,0 +1,143 @@
+/* =====================================================================
+   Layout EAD profissional (tema escuro original mantido).
+   Conteúdo corrido na página, sem caixas; cores vêm do style.css.
+   ===================================================================== */
+:root {
+  --ink: #ffffff;
+  --band: #0b1220;
+  --sidebar: 296px;
+  --topbar-h: 64px;
+  --gutter: max(28px, calc((100% - 980px) / 2));
+}
+html { scroll-padding-top: calc(var(--topbar-h) + 12px); }
+body { font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+/* ---------- barra de progresso de leitura ---------- */
+.top-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+.top-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--blue)); transition: width 0.1s linear; }
+
+/* ---------- sidebar: sumário do curso ---------- */
+.sidebar { padding: 24px 18px 20px; gap: 20px; overflow-y: auto; }
+.course-progress { display: grid; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.course-progress > div:first-child { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.8rem; color: var(--muted); }
+.course-progress strong { color: var(--text); font-size: 0.95rem; }
+.cp-bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.cp-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--blue)); border-radius: 99px; transition: width 0.3s; }
+.nav { gap: 2px; }
+.nav-link { position: relative; font-size: 0.93rem; line-height: 1.35; }
+.nav-link.is-active::before { content: ""; position: absolute; left: -18px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--cyan); }
+.nav-index { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.25); font-size: 0.68rem; font-weight: 700; }
+.nav-link.is-active .nav-index { border-color: var(--cyan); color: var(--cyan); }
+.nav-link.is-done .nav-index { background: #22c55e; border-color: #22c55e; font-size: 0; position: relative; }
+.nav-link.is-done .nav-index::after { content: "✓"; color: #052e14; font-size: 0.8rem; font-weight: 800; }
+.nav-sub { display: flex; flex-direction: column; margin: 2px 0 6px 21px; border-left: 1px solid var(--line); }
+.nav-sublink { color: var(--muted); font-size: 0.85rem; padding: 5px 12px; }
+.nav-sublink:hover, .nav-sublink.is-active { color: var(--cyan); }
+.nav-sublink.is-active { font-weight: 600; }
+
+/* ---------- topo ---------- */
+.main { padding: 0; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; height: var(--topbar-h); margin: 0;
+  padding: 0 var(--gutter); align-items: center;
+  background: rgba(8, 13, 24, 0.9); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar h1 { margin: 0; font-size: 0.82rem; }
+.topbar p { margin: 0; font-size: 0.9rem; max-width: none; }
+
+/* ---------- hero e módulos: faixas de ponta a ponta ---------- */
+.hero { margin: 0; padding: 72px var(--gutter) 80px; gap: 48px; }
+.hero h2 { letter-spacing: -0.02em; line-height: 1.1; }
+.module { margin: 0; padding: 80px var(--gutter); border-top: 1px solid var(--line); scroll-margin-top: var(--topbar-h); background: var(--bg); }
+.module:nth-of-type(even) { background: var(--band); }
+.module-head { max-width: 46rem; margin-bottom: 36px; }
+.module h2 { letter-spacing: -0.02em; line-height: 1.2; }
+.module-head p, .lab-head p { font-size: 1.08rem; }
+.subhead { color: var(--ink); font-size: 1.3rem; font-weight: 750; margin: 48px 0 10px; letter-spacing: 0; }
+.subhead::before { content: ""; display: block; width: 36px; height: 3px; background: var(--cyan); border-radius: 3px; margin-bottom: 14px; }
+
+/* cartões e painéis viram texto corrido (sem caixas) */
+.card, .panel { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+.card h3, .panel h3 { color: var(--ink); font-size: 1.12rem; font-weight: 700; margin: 0 0 6px; }
+.card li, .panel li { margin: 4px 0; }
+.grid-2, .grid-3, .grid-4, .compare-strip, .media-flow { gap: 32px 44px; margin-top: 28px; }
+.grid-2 > .card, .grid-3 > .card, .grid-4 > .card, .compare-strip > .card, .media-flow > .card, .grid-2 > article, .grid-3 > article {
+  border-top: 2px solid rgba(0, 200, 255, 0.35); padding-top: 14px;
+}
+.card.contrast.accent, .compare-strip > .card.accent { border-top-color: var(--cyan); }
+.demo-panel { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+.demo-panel::before {
+  content: "Atividade interativa"; display: inline-block; margin-bottom: 14px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #04111d; background: var(--cyan); padding: 3px 10px; border-radius: 4px;
+}
+.callout { background: rgba(0, 200, 255, 0.07); border: 0; border-left: 4px solid var(--cyan); border-radius: 0 8px 8px 0; margin: 28px 0; padding: 16px 20px; }
+.callout p { color: var(--text); margin: 0; }
+code { background: rgba(0, 200, 255, 0.12); color: #9be7ff; padding: 1px 6px; border-radius: 5px; font-size: 0.88em; }
+canvas { border: 0; }
+
+/* ---------- mídias do laboratório ---------- */
+.media-grid { gap: 40px; }
+.media-card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 16px 0 0; gap: 14px; border-top: 2px solid rgba(0, 200, 255, 0.35); }
+.media-specs div { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 8px 0; }
+
+/* ---------- abas do laboratório (estilo curso online) ---------- */
+.lab-tabs {
+  top: var(--topbar-h); gap: 4px; padding: 0; margin: 0 0 40px;
+  background: inherit; border-bottom: 1px solid var(--line); z-index: 15;
+}
+.lab-tabs [role="tab"] {
+  border: 0; border-radius: 0; background: none; color: var(--muted);
+  padding: 16px 18px; border-bottom: 3px solid transparent; font-size: 0.95rem;
+}
+.lab-tabs [role="tab"]:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); border-color: transparent; }
+.lab-tabs [role="tab"][aria-selected="true"] { background: none; color: var(--cyan); border-bottom-color: var(--cyan); }
+.lab-head { max-width: 46rem; }
+.lab-head h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); color: var(--ink); letter-spacing: -0.02em; font-weight: 800; }
+.lab-panel > * + * { margin-top: 32px; }
+.lab-panel .grid-2, .lab-panel .grid-3 { margin-top: 36px; }
+.lab-table { min-width: 0; font-size: 0.97rem; }
+.lab-table th, .lab-table td { border: 0; border-bottom: 1px solid var(--line); padding: 12px 14px 12px 0; }
+.lab-table th { background: none; color: var(--ink); border-bottom: 2px solid var(--cyan); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.lab-table td:first-child { color: var(--ink); }
+.lab-panel code { background: rgba(0, 200, 255, 0.12); color: #9be7ff; }
+.lab-pager { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 48px; }
+
+/* ---------- ondas sonoras (aba MIDI) ---------- */
+.wave-section { margin-top: 12px; }
+.wave-section > p { max-width: 46rem; }
+.wave-lab { border: 0; background: none; padding: 0; gap: 16px; margin-top: 20px; }
+.wave-lab-head strong { font-size: 1.5rem; color: var(--ink); letter-spacing: -0.01em; }
+.wave-lab > canvas { border: 0; border-radius: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+.wave-desc { color: var(--text); font-size: 1.05rem; max-width: 46rem; }
+.wave-picker { gap: 14px; }
+.wave-picker button { border-radius: 12px; padding: 10px; font-weight: 600; }
+.wave-picker button.is-active { color: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 200, 255, 0.2); }
+
+/* ---------- quiz sem caixas ---------- */
+.quiz { gap: 0; max-width: 780px; }
+.quiz-progress { background: var(--band); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; top: var(--topbar-h); padding: 12px 0; }
+.quiz-question { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 32px 0 30px; }
+.quiz-question.is-missing { border-bottom-color: #f59e0b; box-shadow: inset 4px 0 0 #f59e0b; padding-left: 16px; }
+.quiz-result .score-card { border: 0; box-shadow: none; }
+
+/* ---------- rodapé ---------- */
+.site-foot { margin: 0; padding: 56px var(--gutter) 64px; background: #060a14; border-top: 1px solid var(--line); }
+.site-foot p { color: var(--text); font-weight: 600; margin: 0 0 18px; }
+.team h3 { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.team ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 32px; }
+.team li { border-top: 1px solid var(--line); padding-top: 10px; margin: 0; font-size: 0.95rem; }
+
+/* ---------- apresentação e responsivo ---------- */
+.present-mode .main { padding: 0; }
+@media (max-width: 1100px) { :root { --gutter: 40px; } }
+@media (max-width: 860px) {
+  :root { --gutter: 20px; --topbar-h: 58px; }
+  .sidebar { width: min(86vw, 320px); }
+  .topbar p, .topbar-meta { display: none; }
+  .topbar { flex-wrap: nowrap; gap: 12px; }
+  .hero { padding: 44px var(--gutter) 52px; }
+  .module { padding: 52px var(--gutter); }
+  .lab-tabs [role="tab"] { padding: 14px 12px; font-size: 0.88rem; }
+}
